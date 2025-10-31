@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Kỷ niệm 43 năm ngày Nhà giáo Việt Nam — Món quà cảm ơn 12A5</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#ff4f87; --accent2:#ff8fb0; --bg1:#fff5f9; --bg2:#ffeaf2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Inter',sans-serif;
+  background:linear-gradient(180deg,var(--bg1),var(--bg2));
+  overflow:hidden; height:100vh; width:100%;
+  color:#501f33;
+}
+header{
+  text-align:center;
+  padding:20px;
+}
+h1{
+  font-family:'Playfair Display',serif;
+  color:var(--accent);
+  font-size:36px;
+}
+.subtitle{
+  color:#8b4a5f;
+  margin-top:6px;
+  font-size:16px;
+}
+.stage{
+  position:fixed;inset:0;overflow:hidden;z-index:0;
+}
+.gift{
+  position:absolute;
+  width:70px;height:70px;
+  background-size:contain;
+  background-repeat:no-repeat;
+  background-position:center;
+  animation:fall linear forwards;
+  cursor:pointer;
+}
+@keyframes fall {
+  0%{transform:translateY(-120%) rotate(0deg);opacity:1;}
+  100%{transform:translateY(120vh) rotate(360deg);opacity:1;}
+}
+
+.modal-bg{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.4);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .25s;
+  z-index:10;
+}
+.modal-bg.show{opacity:1;pointer-events:auto;}
+.modal{
+  background:white;
+  padding:20px;
+  border-radius:14px;
+  max-width:480px;width:90%;
+  text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,0.25);
+}
+.modal h3{
+  color:var(--accent);
+  font-family:'Playfair Display',serif;
+  margin-bottom:8px;
+}
+.modal p{
+  font-size:17px;
+  color:#4b1e31;
+  line-height:1.5;
+}
+
+footer{
+  position:fixed;bottom:6px;left:0;right:0;
+  text-align:center;font-size:13px;color:#7b3e56;
+}
+</style>
+</head>
+<body>
+  <header>
+    <h1>Kỷ niệm 43 năm ngày Nhà giáo Việt Nam</h1>
+    <div class="subtitle">Món quà cảm ơn — by tập thể 12A5</div>
+  </header>
+
+  <div class="stage" id="stage"></div>
+
+  <div class="modal-bg" id="modalBg">
+    <div class="modal" role="dialog">
+      <h3>Lời chúc 20/11</h3>
+      <p id="modalMsg">...</p>
+    </div>
+  </div>
+
+  <footer>&copy; 2025 — Tập thể 12A5. Tri ân thầy cô kính yêu.</footer>
+
+<script>
+const stage=document.getElementById('stage');
+const modal=document.getElementById('modalBg');
+const msg=document.getElementById('modalMsg');
+
+const giftsData=[
+  {name:"Thầy Hùng",wish:""},
+  {name:"Cô Thuyết",wish:""},
+  {name:"Cô Khanh",wish:""},
+  {name:"Cô Nhã",wish:""},
+  {name:"Cô Hảo",wish:""},
+  {name:"Cô Phượng",wish:""},
+  {name:"Thầy Khương",wish:""},
+  {name:"Thầy Tuyến",wish:""},
+  {name:"Thầy Hùng 1",wish:""},
+  {name:"Cô Như",wish:""},
+  {name:"A",wish:""},
+  {name:"B",wish:""},
+  {name:"C",wish:""},
+  {name:"D",wish:""},
+  {name:"E",wish:""},
+  {name:"F",wish:""},
+  {name:"G",wish:""},
+  {name:"H",wish:""},
+  {name:"I",wish:""},
+  {name:"J",wish:""},
+  {name:"K",wish:""},
+  {name:"L",wish:""},
+  {name:"M",wish:""},
+  {name:"N",wish:""},
+  {name:"O",wish:""},
+  {name:"P",wish:""},
+  {name:"Q",wish:""},
+  {name:"R",wish:""},
+  {name:"S",wish:""},
+  {name:"T",wish:""},
+  {name:"U",wish:""},
+  {name:"V",wish:""},
+  {name:"W",wish:""},
+  {name:"X",wish:""},
+  {name:"Y",wish:""},
+  {name:"Z",wish:""},
+  {name:"AA",wish:""},
+  {name:"AB",wish:""},
+  {name:"AC",wish:""},
+  {name:"AD",wish:""}
+];
+
+// ảnh hộp quà (đã nhúng sẵn, từ file Linh gửi)
+const giftImg = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..."; // mình sẽ thay đoạn base64 đầy đủ ở bản code thực (ẩn ở đây vì dài)
+
+function spawnGift(){
+  const g=document.createElement('div');
+  g.className='gift';
+  const rand=giftsData[Math.floor(Math.random()*giftsData.length)];
+  g.dataset.wish=rand.wish;
+  g.dataset.name=rand.name;
+  g.style.left=Math.random()*100+'%';
+  g.style.backgroundImage=`url(${giftImg})`;
+  g.style.animationDuration=(6+Math.random()*6).toFixed(2)+'s';
+  g.addEventListener('click',()=>{
+    msg.textContent=rand.wish || `Lời chúc dành cho ${rand.name} đang được cập nhật 💖`;
+    modal.classList.add('show');
+  });
+  stage.appendChild(g);
+  setTimeout(()=>g.remove(),12000);
+}
+setInterval(spawnGift,400);
+modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('show');});
+</script>
+</body>
+</html>
+
